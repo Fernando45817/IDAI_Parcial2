@@ -39,11 +39,94 @@
 <body>
 
 
-<form action="Form" class="block">
+
+    <form id="calculoMinutos"
+    action="" method="get">
+        <h1>RECIBO DE TELEFONO</h1>
+        <div class="calculoMinutos">
+        <div class="section">
+            <div class="input-group">
+                <label for="minutos">Minutos de llamadas a celular: (1.00 c/u)</label>
+                <input type="text" id="min cel" name="min cel" style="width: 50px;">
+                <label for cliente>
+
+                </label>
+                <input type="text" name="cliente" id="cliente"
+            </div>
+        </div>
+        </div>
+
+        </div>
+        <br>
+        <hr>
+        <div class="section">
+            <label for="tel">Tipo de plan
+            </label>
+            <div>
+                <input type="radio" id="telefono" name="tipo_plan" value="200.00">
+                <label for="solo_telefono">telefono (200.00)
+                </label>
+            </div>
+            <div>
+                <input type="radio" id="telefono_internet" name="tipo_plan" value="450.00" checked>
+                <label for="telefono_internet">telefono + internet (450.00)</label>
+            </div>
+            <div>
+                <input type="radio" id="telefono_internet_tv" name="tipo_plan" value="850.00">
+                <label for="telefono_internet_tv">Telefono + Internet + TV (850.00)</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>Otros Servicios</label>
+            <div>
+                <input type="checkbox" id="antivirus" name="servicios[]" value="30.00">
+                <label for="antivirus">Antivirus (50.00)</label>
+            </div>
+            <div>
+                <input type="checkbox" id="nube" name="servicios[]" value="50.00">
+                <label for="nube">Servicios de nube (150.00)</label>
+            </div>
+            <div>
+                <input type="checkbox" id="servicios_web" name="servicios[]" value="40.00">
+                <label for="servicios_web">Servicios web (250.00)</label>
+            </div>
+        </div>
+        </div>
+        <div class="section">
+        </div>
+        <div class="seccion">
+                <label class="etiqueta">Paquetes</label>
+                <select name="paquetes" id="paquetes">
+                    <option value="0">Residencial +0%</option>
+                    </select>
+            </div>
+
+            <div class="grid-item result">
+                <h2 for></h2>
+            </div>
+
+        <div class="button-group">
+
+                <button type="button" onclick="calcular()">
+                    calcular
+                </button>
+        </div>
+    </form>
+
+
+<!-- <form id="calculominutos"
+action="GET">
+
+
+    <label for="cliente">Nombre De Clientes</label>
+    <input type="text" name="cliente" id="cliente">
+    
    
 
     <label for="calculosMinutos">Minutos de llamada Celular</label>
-    <input type="tel" id="tel" >
+    <input type="number" id="minCel" 
+    value="10">
     <br>
     <hr>
 
@@ -53,8 +136,8 @@
 
     
 <div id="formss">
-    <label for="check1">Solo telefono(200.00)</label>
-    <input type="checkbox" id="check1">
+    <label for="check1">Solo telefono(100.00)</label>
+    <input type="radio" id="check1">
     <br>
 
     <label for="check1">Telefono+internet</label>
@@ -96,7 +179,7 @@
     <label for="comments">Comentariso</label>
     <input type="text">
 
-</div>
+</div> -->
 
 
 
@@ -106,10 +189,105 @@
    
    
    
-   
-    <input type="submit">
+<!--    
+    <div class="button-group">
+                <button type="button" onclick="calcular()">
+                    Calcular
+                </button>
+            </div> -->
+     
     
 
-    </form>
+    <!-- </form>  -->
+
+
+    
+
+    <script>
+
+        /*
+
+        /* 'get ElementByID("calculoMinutos")' obtiene la info de */
+        var formulario;
+        formulario = document.getElementById(calculoMinutos);
+
+      
+
+        function calcular( ) {
+            var total = 0;
+            total = formulario.minCel.value * 10;
+
+            var cliente = formulario.cliente.value
+            // alert(Hola mundo, estoy en javascript);
+            alert(formulario.minCel.value);
+            alert(total)
+        }
+
+
+
+        if (formulario.plan.value == "telefono")
+        {
+            //ENTRA AQUI PORQUE
+            //ES VERDADERA LA COMPARACION
+            total = total + 100;
+        }
+        else{
+            //CONDICION FALSA
+        }
+
+
+        if (formulario.plan.value == "telefono_internet")
+        {
+            total = total + 200;
+        }
+
+
+        if (formulario.plan.value == "telfono_internet_tv")
+        {
+            total = total + 300;
+        }
+
+        // if (formulario.plan.value == "check4")
+        // {
+        //     total = total + 400:
+        // }
+            alert(total)
+
+        function calcularBueno() {
+            var total = 0;
+            var minutos = formulario.minCel.value;
+
+            total= minutos * 10;
+        }
+
+        if(formulario.plan.value)
+
+        if(formulario.antivirus.checked)
+        {total = total +50;}
+
+        if(formulario.nube.checked = true)
+        {total = total +150;}
+
+        if(formulario.servicios_web.checked = true)
+        {total = total + 250;}
+
+
+        if (formulario.paquetes.value == "residencial")
+        {total = total + 321;}
+        else if (formulario.paquetes.value == "pyme")
+        {total = total + 654}
+        else if (formulario,paquetes.value == "empresa")
+        {total = total + 987;}
+
+        formulario.resultado.value = total;
+        //alert("Hola mundo, estoy en JavaScript")
+        //
+
+
+
+        
+    </script>
+
+    
 </body>
 </html>
